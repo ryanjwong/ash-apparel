@@ -209,7 +209,8 @@ footer nav a:not(.btn){display:inline}
   <label>First name<input name="fn" required autocomplete="given-name"></label>
   <label>Last name<input name="ln" required autocomplete="family-name"></label>
   <label>Email<input name="em" type="email" required autocomplete="email"></label>
-  <label>Business name<input name="bn" required autocomplete="organization"></label>
+  <label>Phone number<input name="ph" type="tel" required autocomplete="tel"></label>
+  <label class="full">Business name<input name="bn" required autocomplete="organization"></label>
   <label class="full">Products<select name="pr" id="pr"></select></label>
   <label class="full">Quantity<input name="qt" placeholder="e.g. 10 boxes, or 500 pieces"></label>
   <label class="full">Message<textarea name="ms" rows="4"></textarea></label>
@@ -263,7 +264,7 @@ PRODUCTS.forEach(function(p){
 var m=document.createElement("option");m.textContent="Multiple styles";pr.appendChild(m);
 grid.addEventListener("click",function(e){var n=e.target.dataset&&e.target.dataset.n;if(n){[].forEach.call(pr.options,function(o,i){if(o.textContent.indexOf(n)==0)pr.selectedIndex=i})}});
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var f=e.target;
- var t="Name: "+f.fn.value+" "+f.ln.value+"\nBusiness: "+f.bn.value+"\nEmail: "+f.em.value+"\nProducts: "+(f.pr.value||"Not specified")+"\nQuantity: "+f.qt.value+"\nMessage: "+f.ms.value;
+ var t="Name: "+f.fn.value+" "+f.ln.value+"\nBusiness: "+f.bn.value+"\nEmail: "+f.em.value+"\nPhone: "+f.ph.value+"\nProducts: "+(f.pr.value||"Not specified")+"\nQuantity: "+f.qt.value+"\nMessage: "+f.ms.value;
  var subj="Wholesale inquiry - "+f.bn.value;
  document.getElementById("outh").textContent="Your email app should open with this inquiry. If it didn't, copy it and send it to "+EMAIL+" or call (323) 457-9141.";
  document.getElementById("outt").textContent=t;var o=document.getElementById("out");o.style.display="block";o.scrollIntoView({block:"center"});
